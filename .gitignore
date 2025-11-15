@@ -58,3 +58,25 @@ aws/
 checkpoints/
 
 .cog/
+
+# Model outputs and results
+*.png
+*.jpg
+*.jpeg
+!example/**/*.png
+!example/**/*.jpg
+!example/**/*.jpeg
+
+# Triton results
+triton_*.png
+result.png
+garment.png
+
+# Environment variables and secrets
+.env
+*.token
+*_token.txt
+secrets/
+
+# HuggingFace cache (optional - can be large)
+# .cache/huggingface/

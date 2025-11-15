@@ -1,21 +1,7 @@
----
-title: catvton-flux
-emoji: 🖥️
-colorFrom: yellow
-colorTo: pink
-sdk: gradio
-sdk_version: 5.0.1
-app_file: app.py
-pinned: false
----
-
-
 # catvton-flux
 
 An state-of-the-art virtual try-on solution that combines the power of [CATVTON](https://arxiv.org/abs/2407.15886) (CatVTON: Concatenation Is All You Need for Virtual Try-On with Diffusion Models) with Flux fill inpainting model for realistic and accurate clothing transfer.
 Also inspired by [In-Context LoRA](https://arxiv.org/abs/2410.23775) for prompt engineering.
-
-Running it now on website: [CATVTON-FLUX-TRY-ON](https://huggingface.co/spaces/xiaozaa/catvton-flux-try-on)
 
 ## Update
 
@@ -41,11 +27,10 @@ Running it now on website: [CATVTON-FLUX-TRY-ON](https://huggingface.co/spaces/x
 
 (2024/11/25):
 - Released lora weights. Lora weights achieved FID: `6.0675811767578125` on VITON-HD dataset. Test configuration: scale 30, step 30.
-- Revise gradio demo. Added huggingface spaces support.
 - Clean up the requirements.txt.
 
 (2024/11/24):
-- Released FID score and gradio demo
+- Released FID score
 - CatVton-Flux-Alpha achieved **SOTA** performance with FID: `5.593255043029785` on VITON-HD dataset. Test configuration: scale 30, step 30. My VITON-HD test inferencing results available [here](https://drive.google.com/file/d/1T2W5R1xH_uszGVD8p6UUAtWyx43rxGmI/view?usp=sharing)
 
 ---
@@ -92,22 +77,9 @@ huggingface-cli login
 
 ## Usage
 
-### Tryoff
-Run the following command to restore the front side of the garment from the clothed model image:
-```bash
-python tryoff_inference.py \
---image ./example/person/00069_00.jpg \
---mask ./example/person/00069_00_mask.png \
---seed 41 \
---output_tryon test_original.png \
---output_garment restored_garment6.png \
---steps 30
-```
-
 ### Tryon
-Run the following command to try on an image:
+Run the following command to try on an image using LoRA weights:
 
-LORA version:
 ```bash
 python tryon_inference_lora.py \
 --image ./example/person/00008_00.jpg \
@@ -115,40 +87,25 @@ python tryon_inference_lora.py \
 --garment ./example/garment/00034_00.jpg \
 --seed 4096 \
 --output_tryon test_lora.png \
+--output_garment test_garment.png \
 --steps 30
 ```
 
-Fine-tuning version:
-```bash
-python tryon_inference.py \
---image ./example/person/00008_00.jpg \
---mask ./example/person/00008_00_mask.png \
---garment ./example/garment/00034_00.jpg \
---seed 42 \
---output_tryon test.png \
---steps 30
-```
-
-Run the following command to start a gradio demo with LoRA weights:
-```bash
-python app.py
-```
-
-Run the following command to start a gradio demo without LoRA weights:
-```bash
-python app_no_lora.py
-```
-
-Gradio demo:
-Try-on Hugging Face: 🤗 [CATVTON-FLUX-TRY-ON](https://huggingface.co/spaces/xiaozaa/catvton-flux-try-on)
-Try-off Hugging Face: 🤗 [CAT-TRYOFF-FLUX](https://huggingface.co/spaces/xiaozaa/cat-try-off-flux)
-<!-- Option 2: Using a thumbnail linked to the video -->
-[![Demo](example/github.jpg)](https://upcdn.io/FW25b7k/raw/uploads/github.mp4)
+**Arguments:**
+- `--image`: Path to the model/person image (required)
+- `--mask`: Path to the agnostic mask (required)
+- `--garment`: Path to the garment image (required)
+- `--output_tryon`: Output path for try-on result (default: `flux_inpaint_tryon.png`)
+- `--output_garment`: Output path for garment result (default: `flux_inpaint_garment.png`)
+- `--steps`: Number of inference steps (default: 50)
+- `--guidance_scale`: Guidance scale (default: 30)
+- `--seed`: Random seed (default: 0)
+- `--width`: Image width (default: 576)
+- `--height`: Image height (default: 768)
 
 
 ## TODO:
 - [x] Release the FID score
-- [x] Add gradio demo
 - [x] Release updated weights with better performance
 - [x] Train a smaller model
 - [x] Support comfyui

@@ -124,11 +124,14 @@ def main():
         seed=args.seed,
         size=(args.width, args.height)
     )
-    output_tryon_path=args.output_tryon
+    output_tryon_path = args.output_tryon
+    output_garment_path = args.output_garment
     
     tryon_result.save(output_tryon_path)
+    garment_result.save(output_garment_path)
     
-    print("Successfully saved garment and try-on images")
+    print(f"Successfully saved try-on image to {output_tryon_path}")
+    print(f"Successfully saved garment image to {output_garment_path}")
 
 if __name__ == "__main__":
     main()

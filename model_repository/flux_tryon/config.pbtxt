@@ -1,0 +1,63 @@
+name: "flux_tryon"
+backend: "python"
+max_batch_size: 1
+
+input [
+  {
+    name: "person_image"
+    data_type: TYPE_STRING
+    dims: [1]
+  },
+  {
+    name: "mask_image" 
+    data_type: TYPE_STRING
+    dims: [1]
+  },
+  {
+    name: "garment_image"
+    data_type: TYPE_STRING
+    dims: [1]
+  },
+  {
+    name: "seed"
+    data_type: TYPE_INT64
+    dims: [1]
+    optional: true
+  },
+  {
+    name: "steps"
+    data_type: TYPE_INT64
+    dims: [1]
+    optional: true
+  },
+  {
+    name: "guidance_scale"
+    data_type: TYPE_FP32
+    dims: [1]
+    optional: true
+  }
+]
+
+output [
+  {
+    name: "tryon_result"
+    data_type: TYPE_STRING
+    dims: [1]
+  },
+  {
+    name: "garment_result"
+    data_type: TYPE_STRING
+    dims: [1]
+  }
+]
+
+instance_group [
+  {
+    kind: KIND_GPU
+    count: 1
+  }
+]
+
+# HuggingFace token should be set via environment variable HUGGINGFACE_TOKEN
+# or passed at runtime. Do not hardcode tokens in config files.
+
