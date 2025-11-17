@@ -41,7 +41,7 @@ def test_triton_server():
     inputs[2].set_data_from_numpy(np.array([garment_b64.encode('utf-8')], dtype=object))
     inputs[3].set_data_from_numpy(np.array([42], dtype=np.int64))  # seed
     inputs[4].set_data_from_numpy(np.array([30], dtype=np.int64))  # steps
-    inputs[5].set_data_from_numpy(np.array([30.0], dtype=np.float32))  # guidance_scale
+    inputs[5].set_data_from_numpy(np.array([20.0], dtype=np.float32))  # guidance_scale
     
     # Prepare outputs
     outputs = [
